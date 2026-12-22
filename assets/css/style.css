@@ -112,14 +112,6 @@ section.blk {
     padding: 56px 0
 }
 
-.note {
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: .85rem;
-    text-align: center;
-    padding: 6px 12px
-}
-
 header.top {
     background: var(--brand);
     color: var(--brand-ink);
