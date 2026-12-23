@@ -872,3 +872,19 @@ html.reveal::view-transition-new(root) {
 @media (max-width: 360px) {
     .product-actions > * { font-size: .55rem; }
 }
+.category-filter { display: none; }
+
+@media (max-width: 600px) {
+    .chips { display: block; }
+    .chips .chip { display: none; }
+    .category-filter {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+    }
+}

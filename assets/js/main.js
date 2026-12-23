@@ -91,7 +91,16 @@ function renderAll() {
       C[k][0] +
       '</button>';
   });
-  $('#chips').innerHTML = h;
+    var options = '<option value="all">All categories</option>';
+  Object.keys(C).forEach(function (k) {
+    options += '<option value="' + k + '">' + C[k][0] + '</option>';
+  });
+  $('#chips').innerHTML = h + '<select class="category-filter" aria-label="Filter products by category">' + options + '</select>';
+  var categoryFilter = $('#chips .category-filter');
+  categoryFilter.value = filter;
+  categoryFilter.addEventListener('change', function () {
+    setF(categoryFilter.value);
+  });
   $('#all').innerHTML = P.map(function (p, i) {
     return filter == 'all' || p[1] == filter ? card(i) : '';
   }).join('');
