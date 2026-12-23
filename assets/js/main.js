@@ -257,7 +257,21 @@ $('#theme').onclick = function () {
     }, 1000);
   }
 };
-document.addEventListener('click', function (event) {
+var menuToggle = $('#menu-toggle');
+var topHeader = document.querySelector('header.top');
+menuToggle.addEventListener('click', function () {
+  var expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!expanded));
+  menuToggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+  topHeader.classList.toggle('menu-open', !expanded);
+});
+document.querySelectorAll('#main-nav a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    topHeader.classList.remove('menu-open');
+  });
+});document.addEventListener('click', function (event) {
   var button = event.target.closest('[data-open-product]');
   if (button) openP(Number(button.dataset.openProduct));
 });

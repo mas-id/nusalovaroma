@@ -809,3 +809,31 @@ html.reveal::view-transition-new(root) {
 @media (max-width: 520px) {
     .video-grid { grid-template-columns: 1fr; }
 }
+.menu-toggle { display: none; }
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px 0;
+    background: currentColor;
+}
+
+@media (max-width: 820px) {
+    header.top .wrap { position: relative; flex-wrap: nowrap; }
+    .menu-toggle { display: block; padding: 7px 9px; }
+    nav.main {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 20px 14px;
+        background: var(--brand);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, .15);
+    }
+    header.top.menu-open nav.main { display: flex; }
+    nav.main a { padding: 10px 12px; }
+    header.top .wrap > .btn.sm { display: none; }
+}
