@@ -837,3 +837,38 @@ html.reveal::view-transition-new(root) {
     nav.main a { padding: 10px 12px; }
     header.top .wrap > .btn.sm { display: none; }
 }
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-actions .btn { white-space: nowrap; }
+.product-actions {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.product-actions > * {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.product-actions #pquote { flex: 1.7 1 0; }
+
+@media (max-width: 480px) {
+    .product-actions { gap: 3px; }
+    .product-actions > * {
+        padding: 6px 1px;
+        font-size: .6rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .product-actions > * { font-size: .55rem; }
+}

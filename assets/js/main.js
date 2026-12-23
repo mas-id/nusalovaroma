@@ -265,7 +265,7 @@ menuToggle.addEventListener('click', function () {
   menuToggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
   topHeader.classList.toggle('menu-open', !expanded);
 });
-document.querySelectorAll('#main-nav a').forEach(function (link) {
+document.querySelectorAll('#main-nav a, #main-nav button').forEach(function (link) {
   link.addEventListener('click', function () {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open navigation menu');
