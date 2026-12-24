@@ -822,7 +822,7 @@ html.reveal::view-transition-new(root) {
 }
 
 @media (max-width: 1160px) {
-    header.top .wrap { position: relative; flex-wrap: nowrap; }
+    header.top .wrap { position: relative; flex-wrap: nowrap; gap: 12px; }
     .menu-toggle { display: block; padding: 7px 9px; }
     nav.main {
         display: none;
@@ -942,4 +942,19 @@ html.reveal::view-transition-new(root) {
         color: var(--ink);
         font: inherit;
     }
+}
+
+@media (max-width: 600px) {
+    header.top .wrap { gap: 8px; padding-right: 12px; padding-left: 12px; }
+    header.top .logo { gap: 8px; font-size: 1rem; }
+    header.top .logo img { width: 38px; height: 38px; }
+    header.top .logo small { font-size: .62rem; white-space: nowrap; }
+    header.top #language-switch,
+    header.top #theme,
+    header.top #menu-toggle { flex: 0 0 auto; padding: 5px 7px; }
+}
+
+@media (max-width: 360px) {
+    header.top .wrap { gap: 6px; padding-right: 8px; padding-left: 8px; }
+    header.top .logo small { display: none; }
 }
